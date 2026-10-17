@@ -2368,3 +2368,12 @@ img, video, iframe { max-width: 100%; }
   .inquiry-form input[type="url"],
   .inquiry-form textarea { font-size: 16px; }
 }
+/* Mobile: Add space above social icons */
+@media (max-width: 600px) {
+  .socials {
+    display: flex;
+    width: fit-content;
+    margin-top: 14px;
+    gap: 10px;
+  }
+}

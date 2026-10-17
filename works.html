@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070b">
+  <meta name="description" content="AK Singh — All Works & Projects.">
+  <title>All Works — AK Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#home">AK <span>SINGH</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#home">HOME</a>
+      <a href="works.html" class="active">ALL WORKS</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#contact">CONTACT</a>
+    </nav>
+    <button class="header-cta" data-open-modal>LET'S TALK <span>↗</span></button>
+  </header>
+
+  <main class="section-wrap" style="padding-top: 60px; padding-bottom: 80px;">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow"><i></i> PORTFOLIO ARCHIVE</p>
+        <h2>ALL FEATURED WORKS</h2>
+      </div>
+      <p class="section-note">Explore my complete collection of video edits, apps, and digital solutions.</p>
+    </div>
+
+    <!-- Works Grid -->
+    <div class="project-grid works-project-grid horizontal-work-list">
+      <!-- Card 1: Video -->
+      <article class="project-card reveal horizontal-work-card">
+        <a href="https://youtu.be/9URMqW5R7lA" target="_blank" rel="noopener noreferrer" class="project-visual" aria-label="Youtube"><img src="assets/thumnail1.webp" alt="Youtube Link" class="project-thumb" loading="lazy"></a>
+        <div class="horizontal-work-content"><h3>Video</h3><p>Long Form video editing</p><div class="tags"><span>Video</span><span>Youtube</span></div></div>
+      </article>
+      <!-- Card 2: Gaming Video -->
+      <article class="project-card reveal horizontal-work-card">
+        <a href="https://youtu.be/IfnPgA8NpJI?si=RDm4hDgIkNxeHYZp" target="_blank" rel="noopener noreferrer" class="project-visual" aria-label="Visit Youtube"><img src="assets/thumbnail2.jpg" alt="YOUTUBE VIDEO" class="project-thumb" loading="lazy"></a>
+        <div class="horizontal-work-content"><h3>Gaming Video</h3><p>Gaming Video Edit</p><div class="tags"><span>Gaming Video</span><span>Revs Gaming</span></div></div>
+      </article>
+      <!-- Card 3: ClipForge -->
+      <article class="project-card reveal horizontal-work-card">
+        <a href="https://your-clipforge-link.com" target="_blank" rel="noopener noreferrer" class="project-visual" aria-label="Visit ClipForge"><img src="assets/work1.png" alt="ClipForge Preview" class="project-thumb" loading="lazy"></a>
+        <div class="horizontal-work-content"><h3>ClipForge</h3><p>converts long videos into AI-generated Shorts</p><div class="tags"><span>Mobile App</span><span>Android</span></div></div>
+      </article>
+      <!-- Card 4: YouTube Thumbnail Design -->
+      <article class="project-card reveal horizontal-work-card">
+        <a href="https://lnkd.in/p/gxtczUaz" target="_blank" rel="noopener noreferrer" class="project-visual" aria-label="Youtube Thumbnail"><img src="assets/thumbnail3.jpg" alt="thumbnail3" class="project-thumb" loading="lazy"></a>
+        <div class="horizontal-work-content"><h3>Youtube Thumbnail Design</h3><p>Youtube Thumbnail Design For youtuber Half Fried</p><div class="tags"><span>Youtube Thumbnail</span><span>Youtube</span></div></div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Project Detail Popup Modal -->
+  <div class="modal-backdrop" id="projectDetailModal" aria-hidden="true">
+    <div class="modal-container" style="max-width: 650px; padding: 40px;">
+      <button class="modal-close" id="detailModalClose">×</button>
+      <h2 id="modalProjectTitle" style="font-family: var(--display); font-size: 36px; text-transform: uppercase; margin-bottom: 15px;">Project Title</h2>
+      <p id="modalProjectDesc" style="color: #aaa5b0; font-size: 13px; line-height: 1.8; margin-bottom: 25px;">Project detailed description goes here...</p>
+      <div id="modalProjectTags" class="tags" style="margin-bottom: 30px;"></div>
+      <button class="btn btn-primary" data-open-modal style="width: 100%; justify-content: center;">DISCUSS A SIMILAR PROJECT <span>↗</span></button>
+    </div>
+  </div>
+
+  <!-- PROJECT INQUIRY FORM MODAL (Added here so it works on works.html) -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-container">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <div class="modal-glow-bg" aria-hidden="true"></div>
+      
+      <div class="modal-grid">
+        <div class="modal-intro">
+          <p class="eyebrow"><i></i> LET'S WORK TOGETHER</p>
+          <h2 id="modalTitle">LET'S TALK ABOUT<br><span>YOUR PROJECT.</span></h2>
+          <p class="modal-desc">“Tell me what you're creating. Share a few details and let's make something great together.”</p>
+          <div class="modal-badge">
+            <span class="badge-dot"></span> AVAILABLE FOR SELECT PROJECTS
+          </div>
+        </div>
+
+        <div class="modal-form-wrap">
+          <form id="projectInquiryForm" class="inquiry-form" novalidate>
+            <div class="form-group">
+              <label for="userName">YOUR NAME <span class="req">*</span></label>
+              <input type="text" id="userName" name="name" placeholder="Your name" required>
+              <span class="error-msg" id="nameError">Please enter your name.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">EMAIL ADDRESS <span class="req">*</span></label>
+              <input type="email" id="userEmail" name="email" placeholder="you@company.com" required>
+              <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+              <label>SERVICE REQUIRED <span class="muted-note">(Select multiple)</span></label>
+              <div class="pill-group" id="servicePills">
+                <button type="button" class="pill-option" data-value="Video Editing">▶ Video Editing</button>
+                <button type="button" class="pill-option" data-value="Motion Graphics">✨ Motion Graphics</button>
+                <button type="button" class="pill-option" data-value="AI Video Creation">🤖 AI Video Creation</button>
+                <button type="button" class="pill-option" data-value="Web Development">&lt;/&gt; Web Development</button>
+                <button type="button" class="pill-option" data-value="App Development">📱 App Development</button>
+                <button type="button" class="pill-option" data-value="Custom Solutions">✳ Custom Solutions</button>
+              </div>
+              <input type="hidden" name="services" id="selectedServices" value="">
+            </div>
+
+            <div class="form-group">
+              <label>PROJECT TYPE</label>
+              <div class="pill-group single-select" id="projectTypePills">
+                <button type="button" class="pill-option active" data-value="One-Time Project">One-Time Project</button>
+                <button type="button" class="pill-option" data-value="Monthly Retainer">Monthly Retainer</button>
+              </div>
+              <input type="hidden" name="project_type" id="selectedProjectType" value="One-Time Project">
+            </div>
+
+            <div class="form-group">
+              <label>ESTIMATED BUDGET</label>
+              <div class="pill-group single-select" id="budgetPills">
+                <button type="button" class="pill-option" data-value="Under ₹5K">Under ₹5K</button>
+                <button type="button" class="pill-option" data-value="₹5K–₹15K">₹5K–₹15K</button>
+                <button type="button" class="pill-option" data-value="₹15K–₹30K">₹15K–₹30K</button>
+                <button type="button" class="pill-option" data-value="₹30K–₹60K">₹30K–₹60K</button>
+                <button type="button" class="pill-option" data-value="₹60K+">₹60K+</button>
+                <button type="button" class="pill-option active" data-value="Let's Discuss">Let's Discuss</button>
+              </div>
+              <input type="hidden" name="budget" id="selectedBudget" value="Let's Discuss">
+            </div>
+
+            <div class="form-group">
+              <label for="projectDetails">TELL ME ABOUT YOUR PROJECT <span class="req">*</span></label>
+              <textarea id="projectDetails" name="details" rows="4" placeholder="“Tell me about your video, deliverables, goals, timeline...”" required></textarea>
+              <span class="error-msg" id="detailsError">Please share some project details.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="refLink">REFERENCE LINK (OPTIONAL)</label>
+              <input type="url" id="refLink" name="reference_link" placeholder="https://...">
+            </div>
+
+            <div class="form-group">
+              <label for="companyName">COMPANY OR BRAND (OPTIONAL)</label>
+              <input type="text" id="companyName" name="company" placeholder="Brand name">
+            </div>
+
+            <div class="form-submit-wrap">
+              <button type="submit" class="btn btn-primary modal-submit-btn" id="submitBtn">
+                LET'S CREATE SOMETHING <span>↗</span>
+              </button>
+              <div class="form-status-msg" id="formStatusMsg"></div>
+            </div>
+          </form>
+
+          <div class="success-state" id="successState" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h3>THANK YOU FOR REACHING OUT.</h3>
+            <p>Your project details have been received. I'll be in touch soon.</p>
+            <button type="button" class="btn btn-primary" id="closeSuccessBtn">CLOSE WINDOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html#home">AK <span>SINGH</span></a>
+    <nav><a href="works.html">WORKS</a><a href="index.html#about">ABOUT</a><a href="index.html#experience">EXPERIENCE</a><a href="index.html#contact">CONTACT</a></nav>
+    <a class="back-top" href="#home">↑</a>
+  </footer>
+
+  <!-- Featured reel video player -->
+  <div class="modal-backdrop" id="reelVideoModal" aria-hidden="true">
+    <div class="modal-container reel-player-container">
+      <button class="modal-close" id="videoModalClose" aria-label="Close video">×</button>
+      <div class="reel-player-frame"><video id="popupVideoPlayer" controls playsinline></video></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

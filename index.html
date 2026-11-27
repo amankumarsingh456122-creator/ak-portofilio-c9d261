@@ -272,6 +272,25 @@
               <span class="error-msg" id="emailError">Please enter a valid email address.</span>
             </div>
 
+            <!-- C. Mobile Number (Mandatory) -->
+            <div class="form-group">
+              <label for="userPhone">MOBILE NUMBER <span class="req">*</span></label>
+              <input
+                type="tel"
+                id="userPhone"
+                name="phone"
+                placeholder="Enter your 10-digit mobile number"
+                inputmode="numeric"
+                autocomplete="tel"
+                pattern="[0-9]{10}"
+                minlength="10"
+                maxlength="10"
+                required
+                aria-describedby="phoneError"
+              >
+              <span class="error-msg" id="phoneError">Please enter a valid 10-digit mobile number.</span>
+            </div>
+
             <!-- C. Service Required (Multi-select Pills) -->
             <div class="form-group">
               <label>SERVICE REQUIRED <span class="muted-note">(Select multiple)</span></label>

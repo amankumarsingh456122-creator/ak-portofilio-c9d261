@@ -193,6 +193,7 @@ inquiryForm?.addEventListener('submit', async (e) => {
 
   const nameInput = document.getElementById('userName');
   const emailInput = document.getElementById('userEmail');
+  const phoneInput = document.getElementById('userPhone');
   const detailsInput = document.getElementById('projectDetails');
 
   let isValid = true;
@@ -210,6 +211,15 @@ inquiryForm?.addEventListener('submit', async (e) => {
     isValid = false;
   } else if (emailInput) {
     emailInput.closest('.form-group')?.classList.remove('error');
+  }
+
+  // Validate mandatory 10-digit Indian mobile number
+  const phoneRegex = /^[0-9]{10}$/;
+  if (phoneInput && !phoneRegex.test(phoneInput.value.trim())) {
+    phoneInput.closest('.form-group')?.classList.add('error');
+    isValid = false;
+  } else if (phoneInput) {
+    phoneInput.closest('.form-group')?.classList.remove('error');
   }
 
   if (detailsInput && !detailsInput.value.trim()) {
@@ -237,6 +247,7 @@ inquiryForm?.addEventListener('submit', async (e) => {
   const formData = {
     name: nameInput?.value.trim() || '',
     email: emailInput?.value.trim() || '',
+    phone: phoneInput?.value.trim() || '',
     services: selectedServicesInput?.value || 'None selected',
     project_type: selectedProjectTypeInput?.value || 'One-Time Project',
     budget: selectedBudgetInput?.value || "Let's Discuss",

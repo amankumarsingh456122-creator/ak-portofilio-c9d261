@@ -248,6 +248,85 @@ button {
   font-size: 14px;
 }
 
+/* Floating Client Shoutout Widget in Hero */
+.hero-client-float {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  position: relative;
+  z-index: 4;
+}
+
+.client-float-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px 7px 8px;
+  border-radius: 999px;
+  background: rgba(20, 18, 26, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  animation: clientFloatBob 4.2s ease-in-out infinite;
+  transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+
+.client-float-chip.chip-delayed {
+  animation-delay: -2.1s;
+}
+
+.client-float-chip:hover {
+  border-color: rgba(255, 87, 61, 0.55);
+  box-shadow: 0 12px 30px rgba(255, 87, 61, 0.18);
+  animation-play-state: paused;
+  transform: translateY(-3px);
+}
+
+.client-float-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 87, 61, 0.65);
+  flex-shrink: 0;
+  animation: clientLogoWiggle 3.2s ease-in-out infinite;
+}
+
+.chip-delayed .client-float-avatar {
+  animation-delay: -1.6s;
+}
+
+.client-float-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.client-float-name {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+  color: var(--coral);
+}
+
+.client-float-msg {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f0ecf4;
+}
+
+@keyframes clientFloatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes clientLogoWiggle {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.06); }
+}
+
 .hero-orb {
   position: absolute;
   z-index: 1;
@@ -786,6 +865,211 @@ button {
   font-size: 9px;
   color: #9a94a0;
   margin: 0;
+}
+
+/* ==========================================
+   6B. CLIENTS & AI CAPABILITIES SECTION
+   ========================================== */
+.clients-ai {
+  padding: 20px 0 85px;
+}
+
+.sub-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--muted);
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.clients-block {
+  margin-bottom: 34px;
+}
+
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.client-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px;
+  background: linear-gradient(145deg, #14121a, #0d0c11);
+  border: 1px solid #201b29;
+  border-radius: 14px;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s;
+}
+
+.client-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 87, 61, .5);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .45), 0 0 24px rgba(255, 87, 61, .1);
+}
+
+.client-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.client-yt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  color: var(--coral);
+  background: rgba(255, 87, 61, .1);
+  border: 1px solid rgba(255, 87, 61, .28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.client-handle {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #b7b1be;
+}
+
+.client-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.client-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.client-card h3 {
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.client-card p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #9a94a0;
+  margin: 0;
+}
+
+.client-avatar {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, .14);
+  background: #0d0c11;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .55);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s;
+}
+
+.client-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.client-card:hover .client-avatar {
+  transform: scale(1.06);
+  border-color: rgba(255, 87, 61, .65);
+  box-shadow: 0 10px 26px rgba(255, 87, 61, .22);
+}
+
+.client-link-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--text);
+  transition: color .25s;
+}
+
+.client-card:hover .client-link-cta {
+  color: var(--coral);
+}
+
+.ai-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.ai-card {
+  min-height: 142px;
+  padding: 18px 12px;
+}
+
+.ai-card h3 {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ai-card p {
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.ai-tools-strip {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.ai-tools-label {
+  margin-bottom: 14px;
+}
+
+.ai-logo-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ai-logo-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 12px;
+  background: linear-gradient(145deg, #14121a, #0d0c11);
+  border: 1px solid #201b29;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: #dcd7e3;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s, box-shadow .25s, color .25s;
+}
+
+.ai-logo-pill svg {
+  flex-shrink: 0;
+}
+
+.ai-logo-pill:hover {
+  transform: translateY(-3px);
+  border-color: rgba(160, 76, 255, .55);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(123, 44, 255, .14);
 }
 
 /* ==========================================
@@ -2073,6 +2357,8 @@ img, video, iframe { max-width: 100%; }
   /* Sections */
   .section-heading { flex-wrap: wrap; }
   .skill-grid { grid-template-columns: repeat(2, 1fr); }
+  .ai-skill-grid { grid-template-columns: repeat(3, 1fr); }
+  .ai-logo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .experience { gap: 35px; }
   .project-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .project-visual { height: clamp(150px, 26vw, 220px); }
@@ -2249,6 +2535,15 @@ img, video, iframe { max-width: 100%; }
   .strengths h3 { font-size: 13px; }
 
   /* ---- Skills ---- */
+  .clients-ai { padding: 16px 0 55px; }
+  .client-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .client-card { padding: 18px; }
+  .client-body { gap: 14px; }
+  .client-avatar { width: 58px; height: 58px; }
+  .ai-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ai-skill-grid .ai-card:last-child { grid-column: 1 / -1; min-height: 110px; }
+  .ai-logo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ai-logo-row .ai-logo-pill:last-child { grid-column: 1 / -1; }
   .skills { padding: 20px 0 65px; }
   .section-heading { align-items: flex-start; gap: 15px; flex-direction: column; }
   .section-heading h2, .projects .section-heading h2 { font-size: 36px; }
@@ -2288,8 +2583,8 @@ img, video, iframe { max-width: 100%; }
 
   /* ---- Page-level safety ---- */
   /* clip (not hidden) so decorative orbs never create sideways scroll on iOS and sticky header keeps working */
-  .about, .skills, .experience, .projects, .contact, .site-footer { max-width: 100%; min-width: 0; overflow-x: clip; }
-  .about > *, .skills > *, .experience > *, .projects > *, .contact > * { min-width: 0; max-width: 100%; }
+  .about, .clients-ai, .skills, .experience, .projects, .contact, .site-footer { max-width: 100%; min-width: 0; overflow-x: clip; }
+  .about > *, .clients-ai > *, .skills > *, .experience > *, .projects > *, .contact > * { min-width: 0; max-width: 100%; }
   .section-wrap[style*="padding-top"] { padding-top: 36px !important; padding-bottom: 54px !important; }
 
   /* ---- Inquiry modal ---- */
